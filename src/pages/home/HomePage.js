@@ -78,9 +78,9 @@ function CompanyLogo({ src, name, light }) {
 }
 
 export default function HomePage() {
-  // Phones get a third row of companies so each row stays short enough to read
+  // Phones get a fourth row of companies so each row stays short enough to read
   const isMobile = useMediaQuery({ maxWidth: MOBILE_MAX_WIDTH });
-  const alumniRows = isMobile ? 3 : 2;
+  const alumniRows = isMobile ? 4 : 3;
   useHashScroll();
   const stats = statsList.stats;
   const projectTiles = projectTilesList.projectTiles;

@@ -1,6 +1,9 @@
 {
-  "_comment": "Companies where MIND members have interned and alumni now work. Shown on the Home page as two scrolling rows; add or remove entries freely.",
+  "_comment": "Companies where MIND members have interned and alumni now work. Shown on the Home page as three scrolling rows (four on phones); add or remove entries freely.",
   "companies": [
+    {
+      "name": "Boeing"
+    },
     {
       "name": "Eli Lilly"
     },
@@ -9,6 +12,12 @@
     },
     {
       "name": "Cook Medical"
+    },
+    {
+      "name": "Sequence Inc"
+    },
+    {
+      "name": "Apple"
     },
     {
       "name": "Texas Instruments"
@@ -20,7 +29,16 @@
       "name": "General Electric"
     },
     {
+      "name": "Deloitte"
+    },
+    {
       "name": "Hana Technologies"
+    },
+    {
+      "name": "Microsoft"
+    },
+    {
+      "name": "Nexxt Spine"
     },
     {
       "name": "SpaceX"
@@ -29,13 +47,43 @@
       "name": "Merck"
     },
     {
+      "name": "Snap-on"
+    },
+    {
+      "name": "Predictive Wear"
+    },
+    {
+      "name": "Flex"
+    },
+    {
+      "name": "Second Order Effects"
+    },
+    {
+      "name": "Hitachi Energy"
+    },
+    {
       "name": "Werfen"
+    },
+    {
+      "name": "Levita Magnetics"
     },
     {
       "name": "Cretex"
     },
     {
+      "name": "NanoMedical Systems"
+    },
+    {
       "name": "E-SENSE"
+    },
+    {
+      "name": "SharkNinja"
+    },
+    {
+      "name": "Roche"
+    },
+    {
+      "name": "Limbs & Things"
     },
     {
       "name": "Sysmex"
@@ -48,6 +96,18 @@
       "name": "Medtronic"
     },
     {
+      "name": "Heartflow"
+    },
+    {
+      "name": "Qumis"
+    },
+    {
+      "name": "Google"
+    },
+    {
+      "name": "Epic"
+    },
+    {
       "name": "Procter & Gamble"
     },
     {
@@ -58,6 +118,9 @@
     },
     {
       "name": "GE Healthcare"
+    },
+    {
+      "name": "AstraZeneca"
     }
   ]
 }
