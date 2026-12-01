@@ -20,7 +20,7 @@ export default function ProjectTile({ slug, imgSrc, alt = '404: No Image', title
               <span className='projectTileAward'>{patentCount} {patentCount === 1 ? 'patent' : 'patents'}</span>
             }
             {startup &&
-              <span className='projectTileAward'>Became a startup</span>
+              <span className='projectTileAward'>Startup</span>
             }
           </div>
         }
