@@ -3,20 +3,20 @@
 }
 
 /* ---------- Stats: horizontally cycling strip ---------- */
-/* The hero's gold line repeats under the stats so they read as part of the
-   header. It sits on this wrapper because the strip's edges are faded. */
-.statBand {
-  border-bottom: 4px solid var(--gold-dark);
-  background-color: var(--bg);
-}
-
 .statStrip {
   overflow: hidden;
-  padding: 30px 0;
+  padding-top: 30px;
+  background-color: var(--bg);
 
   /* Fade the strip's edges so cells slide in and out softly */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Same space below the stats as above, so they sit centered between the hero
+   and the Active Projects rule */
+.statStrip + .section {
+  padding-top: 30px;
 }
 
 .statTrack {
