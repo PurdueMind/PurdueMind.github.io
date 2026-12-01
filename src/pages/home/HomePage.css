@@ -5,14 +5,18 @@
 /* ---------- Stats: horizontally cycling strip ---------- */
 .statStrip {
   overflow: hidden;
-  /* Matches the next section's top padding, so the stats sit centered between
-     the hero and the Active Projects rule */
-  padding-top: 56px;
+  padding-top: 30px;
   background-color: var(--bg);
 
   /* Fade the strip's edges so cells slide in and out softly */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+/* Same space below the stats as above, so they sit centered between the hero
+   and the Active Projects rule */
+.statStrip + .section {
+  padding-top: 30px;
 }
 
 .statTrack {

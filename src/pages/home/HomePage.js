@@ -48,7 +48,8 @@ const CALENDAR_URL = 'https://calendar.google.com/calendar/embed?src=purdueunive
 const pad = (n) => String(n).padStart(2, '0');
 
 // Logos are sized by area rather than by a fixed box, so a wide wordmark and a
-// compact emblem carry the same visual weight.
+// compact emblem carry the same visual weight. A company's "logoScale" nudges
+// logos that still read too small, such as ones with fine print.
 const MOBILE_MAX_WIDTH = 760;
 
 const LOGO_AREA = 2600;
@@ -57,7 +58,7 @@ const LOGO_MAX_HEIGHT = 50;
 // Logos with the company name printed under them leave room for it
 const LOGO_COMPACT_MAX_HEIGHT = 32;
 
-function CompanyLogo({ src, name, tone, compact }) {
+function CompanyLogo({ src, name, tone, compact, scale = 1 }) {
   const [size, setSize] = useState(null);
 
   const handleLoad = (e) => {
@@ -67,7 +68,7 @@ function CompanyLogo({ src, name, tone, compact }) {
     if (width > LOGO_MAX_WIDTH) { width = LOGO_MAX_WIDTH; height = width / aspect; }
     const maxHeight = compact ? LOGO_COMPACT_MAX_HEIGHT : LOGO_MAX_HEIGHT;
     if (height > maxHeight) { height = maxHeight; width = height * aspect; }
-    setSize({ width: Math.round(width), height: Math.round(height) });
+    setSize({ width: Math.round(width * scale), height: Math.round(height * scale) });
   };
 
   return (
@@ -158,7 +159,7 @@ export default function HomePage() {
             <div className='alumniTile' key={i} aria-hidden={isCopy}>
               {getLogoSrc(company)
                 ? <>
-                  <CompanyLogo src={getLogoSrc(company)} name={company.name} tone={company.logoTone} compact={company.showName} />
+                  <CompanyLogo src={getLogoSrc(company)} name={company.name} tone={company.logoTone} compact={company.showName} scale={company.logoScale} />
                   {company.showName && <span className='alumniCaption' aria-hidden='true'>{company.name}</span>}
                 </>
                 : <span className='alumniName'>{company.name}</span>}
