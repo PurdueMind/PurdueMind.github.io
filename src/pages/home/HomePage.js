@@ -103,15 +103,17 @@ export default function HomePage() {
         </div>
       </PageHero>
 
-      <div className='statStrip'>
-        {/* The list is rendered twice so the track can loop seamlessly at -50% */}
-        <div className='statTrack'>
-          {[...stats, ...stats].map((stat, i) => (
-            <div className='statCell' key={i} aria-hidden={i >= stats.length}>
-              <span className='statNumber'>{stat.number}{stat.unit}</span>
-              <span className='statDescription'>{stat.description}</span>
-            </div>
-          ))}
+      <div className='statBand'>
+        <div className='statStrip'>
+          {/* The list is rendered twice so the track can loop seamlessly at -50% */}
+          <div className='statTrack'>
+            {[...stats, ...stats].map((stat, i) => (
+              <div className='statCell' key={i} aria-hidden={i >= stats.length}>
+                <span className='statNumber'>{stat.number}{stat.unit}</span>
+                <span className='statDescription'>{stat.description}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
