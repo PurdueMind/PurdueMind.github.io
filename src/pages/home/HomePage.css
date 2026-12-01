@@ -5,8 +5,10 @@
 /* ---------- Stats: horizontally cycling strip ---------- */
 .statStrip {
   overflow: hidden;
+  /* Matches the next section's top padding, so the stats sit centered between
+     the hero and the Active Projects rule */
+  padding-top: 56px;
   background-color: var(--bg);
-  border-bottom: 1px solid var(--line-strong);
 
   /* Fade the strip's edges so cells slide in and out softly */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
@@ -37,17 +39,20 @@
 .statCell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
   flex-shrink: 0;
   width: 260px;
-  padding: 16px 28px 18px;
+  padding: 8px 20px;
+  text-align: center;
   border-left: 1px solid var(--line);
 }
 
 @media (max-width: 760px) {
   .statCell {
     width: 200px;
-    padding: 14px 20px 16px;
+    padding: 6px 16px;
   }
 }
 
@@ -226,6 +231,12 @@
   transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
+/* Logos in light brand colors ("logoTone": "pale") are darkened further so
+   they match the rest */
+.alumniLogoPale {
+  filter: grayscale(1) brightness(0.4) contrast(1.6);
+}
+
 .alumniTile:hover .alumniLogo {
   filter: none;
   opacity: 1;
@@ -236,6 +247,15 @@
 .alumniLogoLight,
 .alumniTile:hover .alumniLogoLight {
   filter: brightness(0);
+}
+
+.alumniCaption {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #3a3636;
+  white-space: nowrap;
 }
 
 .alumniName {

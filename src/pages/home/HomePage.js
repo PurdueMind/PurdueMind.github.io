@@ -22,7 +22,8 @@ const alumniList = require('./alumni.json');
 const activeProjectImages = buildImageMap(require.context('../../assets/home/activeProjects', false, /\.(png|jpe?g)$/));
 // Company logos live in src/assets/home/logos, named after the company
 // (e.g. "Eli Lilly" -> eli-lilly.svg). A company without a logo file shows
-// its name instead, so logos can be added one at a time.
+// its name instead, so logos can be added one at a time. Companies whose logo
+// is only a symbol can set "showName": true to print the name under it.
 const logoImages = buildImageMap(require.context('../../assets/home/logos', false, /\.(svg|png|jpe?g)$/));
 
 function getLogoSrc(company) {
@@ -53,8 +54,10 @@ const MOBILE_MAX_WIDTH = 760;
 const LOGO_AREA = 2600;
 const LOGO_MAX_WIDTH = 170;
 const LOGO_MAX_HEIGHT = 50;
+// Logos with the company name printed under them leave room for it
+const LOGO_COMPACT_MAX_HEIGHT = 32;
 
-function CompanyLogo({ src, name, light }) {
+function CompanyLogo({ src, name, tone, compact }) {
   const [size, setSize] = useState(null);
 
   const handleLoad = (e) => {
@@ -62,13 +65,14 @@ function CompanyLogo({ src, name, light }) {
     let width = Math.sqrt(LOGO_AREA * aspect);
     let height = width / aspect;
     if (width > LOGO_MAX_WIDTH) { width = LOGO_MAX_WIDTH; height = width / aspect; }
-    if (height > LOGO_MAX_HEIGHT) { height = LOGO_MAX_HEIGHT; width = height * aspect; }
+    const maxHeight = compact ? LOGO_COMPACT_MAX_HEIGHT : LOGO_MAX_HEIGHT;
+    if (height > maxHeight) { height = maxHeight; width = height * aspect; }
     setSize({ width: Math.round(width), height: Math.round(height) });
   };
 
   return (
     <img
-      className={`alumniLogo ${light ? 'alumniLogoLight' : ''}`}
+      className={`alumniLogo ${tone === 'light' ? 'alumniLogoLight' : ''} ${tone === 'pale' ? 'alumniLogoPale' : ''}`}
       src={src}
       alt={name}
       onLoad={handleLoad}
@@ -153,7 +157,10 @@ export default function HomePage() {
           renderItem={(company, i, isCopy) => (
             <div className='alumniTile' key={i} aria-hidden={isCopy}>
               {getLogoSrc(company)
-                ? <CompanyLogo src={getLogoSrc(company)} name={company.name} light={company.logoTone === 'light'} />
+                ? <>
+                  <CompanyLogo src={getLogoSrc(company)} name={company.name} tone={company.logoTone} compact={company.showName} />
+                  {company.showName && <span className='alumniCaption' aria-hidden='true'>{company.name}</span>}
+                </>
                 : <span className='alumniName'>{company.name}</span>}
             </div>
           )}
